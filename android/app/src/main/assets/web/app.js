@@ -3,7 +3,7 @@ const storeKey='easybudget_v1';
 const today=new Date();
 const isoToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const monthNow=()=>isoToday().slice(0,7);
-const defaultData={transactions:[],budgets:{},budgetPlans:{},goals:[],settings:{theme:'sage',wallpaper:'garden',language:'vi',currency:'VND',reminders:false,reminderTime:'20:00',hideBalance:false,loginPasswordSalt:'',loginPasswordHash:''}};
+const defaultData={transactions:[],budgets:{},budgetPlans:{},goals:[],settings:{theme:'sage',wallpaper:'garden',language:'en',currency:'USD',reminders:false,reminderTime:'20:00',hideBalance:false,loginPasswordSalt:'',loginPasswordHash:''}};
 let data=loadData(),currentTab='home',txFilter='all',navigationStack=[];
 function loadData(){try{const loaded=JSON.parse(localStorage.getItem(storeKey)||'{}');return {...structuredClone(defaultData),...loaded,budgetPlans:loaded.budgetPlans||{},settings:{...structuredClone(defaultData.settings),...(loaded.settings||{})}}}catch{return structuredClone(defaultData)}}
 function save(){localStorage.setItem(storeKey,JSON.stringify(data));render()}
@@ -14,7 +14,7 @@ const quotes=[
 const nudges=[
 ['😄','Ví tiền không biết nói, nhưng số dư đang gửi một ánh mắt cầu cứu.'],['🛍️','Món đồ giảm giá vẫn là một khoản chi nếu bạn không cần nó nhé!'],['☕','Ly cà phê thứ ba có thể là tình yêu, cũng có thể là một dòng trong báo cáo chi tiêu.'],['🐢','Tiết kiệm chậm cũng được. Rùa vẫn về đích mà!'],['🧠','Trước khi bấm mua: mình cần nó, hay chỉ cần dopamine?'],['🌱','Một khoản nhỏ hôm nay, một cái thở phào trong tương lai.'],['💸','Tiền có cánh thật đấy — ghi lại để biết nó bay đi đâu nha.'],['🍜','Ăn ngon là hạnh phúc. Ăn ngon trong ngân sách là hạnh phúc có kế hoạch.']];
 const categories={food:['🍜','Ăn uống'],transport:['🛵','Di chuyển'],home:['🏠','Nhà cửa'],shopping:['🛍️','Mua sắm'],health:['🩺','Sức khỏe'],fun:['🎮','Giải trí'],coffee:['☕','Cà phê'],salary:['💼','Lương'],other:['✨','Khác']};
-function money(n){let c=data.settings.currency||'VND';try{return new Intl.NumberFormat(data.settings.language==='vi'?'vi-VN':'en-US',{style:'currency',currency:c,maximumFractionDigits:0}).format(n)}catch{return `${n.toLocaleString()} ${c}`}}
+function money(n){let c=data.settings.currency||'USD';try{return new Intl.NumberFormat(data.settings.language==='vi'?'vi-VN':'en-US',{style:'currency',currency:c,maximumFractionDigits:0}).format(n)}catch{return `${n.toLocaleString()} ${c}`}}
 function amountValue(input){return Number(String(input?.value??'').replace(/[^0-9]/g,''))||0}
 function formatAmountInput(input){if(!input)return;input.inputMode='numeric';input.autocomplete='off';input.addEventListener('input',()=>{const digits=input.value.replace(/[^0-9]/g,'');input.value=digits?new Intl.NumberFormat(data.settings.language==='vi'?'vi-VN':'en-US',{maximumFractionDigits:0}).format(Number(digits)):'';});if(input.value){const digits=input.value.replace(/[^0-9]/g,'');input.value=digits?new Intl.NumberFormat(data.settings.language==='vi'?'vi-VN':'en-US',{maximumFractionDigits:0}).format(Number(digits)):''}}
 function bindAmountInputs(root=document){root.querySelectorAll('[data-money-input]').forEach(formatAmountInput)}
